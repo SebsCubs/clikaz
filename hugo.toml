@@ -1,0 +1,56 @@
+baseURL = "https://clikaz.example.com/"
+locale = "es-co"
+title = "Clikaz — Captación y firma de inmuebles para inmobiliarias"
+enableRobotsTXT = true
+enableEmoji = false
+
+[params]
+  htmlLang = "es"
+  description = "Captamos, validamos y firmamos inmuebles para inmobiliarias en Mosquera, Funza y Madrid. Usted los vende — nosotros le entregamos el inventario."
+  tagline = "Inmuebles firmados, listos para vender."
+  brand = "Clikaz"
+  email = "aliados@clikaz.com"
+  phone = "+57 601 555 0102"
+  whatsapp = "+57 320 555 0102"
+  address = "Calle 13 # 25-40, Mosquera, Cundinamarca"
+  cta = "Conviértase en inmobiliaria aliada"
+  region = "Sabana de Occidente"
+
+[params.social]
+  linkedin = "https://www.linkedin.com/"
+  instagram = "https://www.instagram.com/"
+
+[menu]
+  [[menu.main]]
+    name = "Inicio"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "Servicios"
+    url = "/servicios/"
+    weight = 2
+  [[menu.main]]
+    name = "Portafolio"
+    url = "/inmuebles/"
+    weight = 3
+  [[menu.main]]
+    name = "Nosotros"
+    url = "/nosotros/"
+    weight = 4
+  [[menu.main]]
+    name = "Contacto"
+    url = "/contacto/"
+    weight = 5
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[taxonomies]
+  tipo = "tipos"
+  municipio = "municipios"
+  estado = "estados"

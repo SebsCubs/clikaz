@@ -1,0 +1,20 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">{{ .Section | humanize }}</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitulo }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    <div class="grid-3">
+      {{ range .Pages }}
+        {{ partial "property-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

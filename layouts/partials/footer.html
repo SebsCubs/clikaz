@@ -1,0 +1,36 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a href="{{ "/" | relURL }}" class="brand brand--light">
+        <span class="brand-mark">{{ partial "brand-mark.html" . }}</span>
+        <span class="brand-name">{{ .Site.Params.brand }}</span>
+      </a>
+      <p class="footer-tagline">{{ .Site.Params.description }}</p>
+    </div>
+    <div>
+      <h4>La empresa</h4>
+      <ul>
+        <li><a href="{{ "/nosotros/" | relURL }}">Nosotros</a></li>
+        <li><a href="{{ "/servicios/" | relURL }}">Servicios</a></li>
+        <li><a href="{{ "/inmuebles/" | relURL }}">Portafolio</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Trabaje con nosotros</h4>
+      <ul>
+        <li><a href="{{ "/contacto/" | relURL }}">Ser aliado</a></li>
+        <li><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
+        <li>Tel: {{ .Site.Params.phone }}</li>
+        {{ with .Site.Params.whatsapp }}<li>WhatsApp: {{ . }}</li>{{ end }}
+      </ul>
+    </div>
+    <div>
+      <h4>Oficina</h4>
+      <address>{{ .Site.Params.address }}</address>
+      {{ with .Site.Params.region }}<p style="font-size:.88rem;margin-top:.5rem;color:rgba(255,255,255,.55);">Cobertura: {{ . }}</p>{{ end }}
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <small>© {{ now.Year }} {{ .Site.Params.brand }}. Todos los derechos reservados. — Servicio B2B de captación inmobiliaria. No vendemos directamente al consumidor final.</small>
+  </div>
+</footer>

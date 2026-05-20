@@ -1,0 +1,14 @@
+# Hugo build output
+/public/
+/resources/
+.hugo_build.lock
+
+# Local Hugo binary (downloaded for convenience)
+/.tools/
+
+# Editor / OS
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/

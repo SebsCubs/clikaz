@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Portafolio</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitulo }}<p class="lead">{{ . }}</p>{{ else }}<p class="lead">Inmuebles actualmente firmados en Mosquera, Funza y Madrid, disponibles para entrega en exclusividad a una inmobiliaria aliada.</p>{{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+    <div class="grid-3 properties-grid">
+      {{ range .Pages.ByDate.Reverse }}
+        {{ partial "property-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container cta-banner-inner">
+    <div>
+      <h2>¿Quiere acceso exclusivo a este inventario?</h2>
+      <p>Asignamos cada inmueble firmado a una sola inmobiliaria aliada por zona. Veamos si su municipio aún está disponible.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="{{ "/contacto/" | relURL }}">{{ .Site.Params.cta }}</a>
+  </div>
+</section>
+{{ end }}

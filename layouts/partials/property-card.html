@@ -1,0 +1,28 @@
+<article class="property-card">
+  <a href="{{ .RelPermalink }}" class="property-card-link">
+    {{/* Cover image: 1) page bundle cover.* 2) front-matter cover_image (ruta en /static) 3) fallback al gradiente */}}
+    {{ $cover := "" }}
+    {{ with .Resources.GetMatch "cover.*" }}
+      {{ with .Resize "640x420 webp q82" }}{{ $cover = .RelPermalink }}{{ end }}
+    {{ end }}
+    {{ if not $cover }}{{ with .Params.cover_image }}{{ $cover = . | relURL }}{{ end }}{{ end }}
+    <div class="property-card-img"
+         style="{{ if $cover }}background-image: url('{{ $cover }}');{{ else }}background-image: linear-gradient(135deg, {{ .Params.gradient_from | default "#2d3a4a" }}, {{ .Params.gradient_to | default "#4a6178" }});{{ end }}">
+      {{ with .Params.estado }}<span class="tag tag--green">{{ . }}</span>{{ end }}
+    </div>
+    <div class="property-card-body">
+      <span class="property-meta">{{ .Params.municipio }}{{ with .Params.tipo }} · {{ . }}{{ end }}</span>
+      <h3>{{ .Title }}</h3>
+      <p class="property-summary">{{ .Params.resumen | default .Summary | truncate 110 }}</p>
+      <div class="property-specs">
+        {{ with .Params.habitaciones }}<span><strong>{{ . }}</strong> hab</span>{{ end }}
+        {{ with .Params.banos }}<span><strong>{{ . }}</strong> baños</span>{{ end }}
+        {{ with .Params.area }}<span><strong>{{ . }}</strong> m²</span>{{ end }}
+      </div>
+      <div class="property-footer">
+        {{ with .Params.precio }}<span class="property-price">{{ . }}</span>{{ end }}
+        <span class="link-arrow">Ver ficha →</span>
+      </div>
+    </div>
+  </a>
+</article>

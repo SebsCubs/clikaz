@@ -1,0 +1,15 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">{{ .Section | humanize }}</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitulo }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container prose">
+    {{ .Content }}
+  </div>
+</section>
+{{ end }}

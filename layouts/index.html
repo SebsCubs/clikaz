@@ -1,0 +1,127 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Para inmobiliarias de la Sabana de Occidente</span>
+      <h1>Inmuebles firmados.<br><span class="accent">Listos para que su inmobiliaria los venda.</span></h1>
+      <p class="lead">{{ .Site.Params.description }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ "/contacto/" | relURL }}">{{ .Site.Params.cta }}</a>
+        <a class="btn btn-ghost" href="{{ "/inmuebles/" | relURL }}">Ver portafolio actual →</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>180+</strong><span>Inmuebles firmados</span></li>
+        <li><strong>42</strong><span>Inmobiliarias aliadas</span></li>
+        <li><strong>14 días</strong><span>Entrega promedio</span></li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card hero-card--1">
+        <div class="hero-card-img"></div>
+        <div class="hero-card-body">
+          <span class="tag tag--green">Firmado</span>
+          <h4>Apartamento Vista Sabana</h4>
+          <p>Funza · 3 hab · $385.000.000</p>
+        </div>
+      </div>
+      <div class="hero-card hero-card--2">
+        <div class="hero-card-img hero-card-img--alt"></div>
+        <div class="hero-card-body">
+          <span class="tag tag--amber">Exclusivo</span>
+          <h4>Casa Campestre Casablanca</h4>
+          <p>Madrid · 5 hab · $1.450.000.000</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2>Usted cierra negocios. Nosotros le traemos el inventario.</h2>
+      <p class="muted">Una operación de captación enfocada en Mosquera, Funza y Madrid que entrega inmuebles firmados y listos para listar — para que su equipo se concentre en lo que mejor sabe hacer: vender.</p>
+    </header>
+    <div class="grid-3">
+      <article class="step">
+        <span class="step-num">01</span>
+        <h3>Captamos</h3>
+        <p>Prospección directa, negocios fuera de mercado y relaciones con propietarios en toda la Sabana de Occidente.</p>
+      </article>
+      <article class="step">
+        <span class="step-num">02</span>
+        <h3>Firmamos</h3>
+        <p>Contrato de exclusividad, documentación legal y estrategia de precio — todo listo antes de la entrega.</p>
+      </article>
+      <article class="step">
+        <span class="step-num">03</span>
+        <h3>Usted vende</h3>
+        <p>Su inmobiliaria recibe el inmueble listo para listar, con la documentación completa y en exclusividad.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--muted">
+  <div class="container">
+    <header class="section-head section-head--row">
+      <div>
+        <span class="eyebrow">Portafolio destacado</span>
+        <h2>Inventario firmado actual</h2>
+      </div>
+      <a class="link-arrow" href="{{ "/inmuebles/" | relURL }}">Ver portafolio completo →</a>
+    </header>
+    <div class="grid-3">
+      {{ range first 3 (where .Site.RegularPages "Section" "inmuebles") }}
+        {{ partial "property-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head">
+      <span class="eyebrow">Por qué trabajar con nosotros</span>
+      <h2>Diseñado para el volumen de una inmobiliaria.</h2>
+    </header>
+    <div class="grid-3 features">
+      <div class="feature">
+        <h3>Entrega en exclusividad</h3>
+        <p>Cada inmueble firmado se ofrece a una sola inmobiliaria aliada a la vez — sin pelear leads, sin competencia interna.</p>
+      </div>
+      <div class="feature">
+        <h3>Documentación lista</h3>
+        <p>Certificado de tradición y libertad, paz y salvos, contrato y análisis de precio — todo empacado antes de la entrega.</p>
+      </div>
+      <div class="feature">
+        <h3>Pipeline predecible</h3>
+        <p>Reserve un municipio o sector y le entregamos un flujo constante de inmuebles firmados cada mes.</p>
+      </div>
+      <div class="feature">
+        <h3>Cero competencia comercial</h3>
+        <p>No vendemos al consumidor final ni publicamos en portales bajo marca propia. Su marca queda al frente.</p>
+      </div>
+      <div class="feature">
+        <h3>Conocimiento local</h3>
+        <p>Nuestro equipo de captación conoce los barrios, los proyectos, los precios y los propietarios — personalmente.</p>
+      </div>
+      <div class="feature">
+        <h3>Modelo de tarifa transparente</h3>
+        <p>Una tarifa única por inmueble firmado, pagadera solo al cierre exitoso. Incentivos alineados, sin sorpresas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="container cta-banner-inner">
+    <div>
+      <h2>¿Listo para ampliar su inventario de inmuebles?</h2>
+      <p>Conversemos sobre su zona, el volumen objetivo y cómo nuestro proceso de captación encaja con su inmobiliaria.</p>
+    </div>
+    <a class="btn btn-primary btn-lg" href="{{ "/contacto/" | relURL }}">Agendar una llamada</a>
+  </div>
+</section>
+{{ end }}

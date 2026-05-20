@@ -1,0 +1,115 @@
+{{ define "main" }}
+{{/* Hero image */}}
+{{ $hero := "" }}
+{{ with .Resources.GetMatch "cover.*" }}
+  {{ with .Resize "1800x900 webp q82" }}{{ $hero = .RelPermalink }}{{ end }}
+{{ end }}
+{{ if not $hero }}{{ with .Params.cover_image }}{{ $hero = . | relURL }}{{ end }}{{ end }}
+
+<section class="property-hero"
+         style="{{ if $hero }}background-image: linear-gradient(rgba(15,26,43,.55), rgba(15,26,43,.55)), url('{{ $hero }}'); background-size: cover; background-position: center;{{ else }}background-image: linear-gradient(135deg, {{ .Params.gradient_from | default "#1f2a36" }}, {{ .Params.gradient_to | default "#3d556e" }});{{ end }}">
+  <div class="container property-hero-inner">
+    <div>
+      <span class="eyebrow eyebrow--light">{{ .Params.municipio }}{{ with .Params.tipo }} · {{ . }}{{ end }}</span>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.subtitulo }}<p class="lead lead--light">{{ . }}</p>{{ end }}
+    </div>
+    <div class="property-hero-meta">
+      {{ with .Params.estado }}<span class="tag tag--green">{{ . }}</span>{{ end }}
+      {{ with .Params.precio }}<div class="property-hero-price">{{ . }}</div>{{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container property-layout">
+    <article class="prose">
+      {{ .Content }}
+    </article>
+    <aside class="property-sidebar">
+      <h3>Ficha técnica</h3>
+      <dl class="facts">
+        {{ with .Params.habitaciones }}<dt>Habitaciones</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.banos }}<dt>Baños</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.area }}<dt>Área construida</dt><dd>{{ . }} m²</dd>{{ end }}
+        {{ with .Params.lote }}<dt>Área de lote</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.estrato }}<dt>Estrato</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.ano_construccion }}<dt>Año de construcción</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.parqueaderos }}<dt>Parqueaderos</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.administracion }}<dt>Administración</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.tipo }}<dt>Tipo de inmueble</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.municipio }}<dt>Ubicación</dt><dd>{{ . }}</dd>{{ end }}
+        {{ with .Params.firmado_el }}<dt>Firmado el</dt><dd>{{ . }}</dd>{{ end }}
+      </dl>
+
+      {{ with .Params.destacados }}
+      <h3>Lo destacado</h3>
+      <ul class="bullets">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+      </ul>
+      {{ end }}
+
+      <div class="sidebar-cta">
+        <h4>Disponible para inmobiliaria aliada</h4>
+        <p>Este inmueble se ofrece en exclusividad a una sola inmobiliaria en la zona.</p>
+        <a class="btn btn-primary btn-block" href="{{ "/contacto/" | relURL }}">Consultar por este inmueble</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{{/* Galería: cualquier recurso del bundle que empiece por "gallery-" */}}
+{{ $gallery := .Resources.Match "gallery-*" }}
+{{ with $gallery }}
+<section class="section section--muted">
+  <div class="container">
+    <h2>Galería</h2>
+    <div class="gallery-grid">
+      {{ range . }}
+        {{ $thumb := .Resize "900x600 webp q82" }}
+        <a href="{{ .RelPermalink }}" class="gallery-item" target="_blank" rel="noopener">
+          <img src="{{ $thumb.RelPermalink }}" alt="{{ $.Title }}" loading="lazy" width="900" height="600">
+        </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{/* Video: 1) YouTube por ID, 2) Vimeo por ID, 3) MP4 local desde page bundle */}}
+{{ if or .Params.video_youtube .Params.video_vimeo (.Resources.GetMatch "tour.*") }}
+<section class="section">
+  <div class="container">
+    <h2>Recorrido en video</h2>
+    <div class="video-wrap">
+      {{ with .Params.video_youtube }}
+        <iframe src="https://www.youtube-nocookie.com/embed/{{ . }}" title="Recorrido en video" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      {{ else }}
+        {{ with .Params.video_vimeo }}
+          <iframe src="https://player.vimeo.com/video/{{ . }}" title="Recorrido en video" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+        {{ else }}
+          {{ with .Resources.GetMatch "tour.*" }}
+            <video controls preload="metadata" playsinline>
+              <source src="{{ .RelPermalink }}" type="video/{{ trim (path.Ext .Name) "." }}">
+              Su navegador no soporta video HTML5.
+            </video>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+<section class="section section--muted">
+  <div class="container">
+    <h2>Otros inmuebles firmados</h2>
+    <div class="grid-3">
+      {{ $current := . }}
+      {{ range first 3 (where (where .Site.RegularPages "Section" "inmuebles") "Permalink" "!=" $current.Permalink) }}
+        {{ partial "property-card.html" . }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,66 @@
+{{ define "main" }}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contacto</span>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitulo }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-grid">
+    <aside class="contact-info">
+      <h2>Hable con nuestro equipo de alianzas</h2>
+      <p>Si su inmobiliaria opera en Mosquera, Funza, Madrid o municipios cercanos de la Sabana de Occidente, conversemos sobre su zona y sus metas de inventario.</p>
+      <ul>
+        <li><strong>Correo</strong><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></li>
+        <li><strong>Teléfono</strong>{{ .Site.Params.phone }}</li>
+        {{ with .Site.Params.whatsapp }}<li><strong>WhatsApp</strong>{{ . }}</li>{{ end }}
+        <li><strong>Oficina</strong>{{ .Site.Params.address }}</li>
+        <li><strong>Tiempo de respuesta</strong>2 días hábiles</li>
+      </ul>
+    </aside>
+
+    <form class="contact-form" action="#" method="post" onsubmit="event.preventDefault(); alert('Gracias por su mensaje. Le responderemos en un máximo de 2 días hábiles.');">
+      <div class="row">
+        <div class="field">
+          <label for="name">Su nombre</label>
+          <input id="name" name="name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="agency">Nombre de la inmobiliaria</label>
+          <input id="agency" name="agency" type="text" required>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="email">Correo corporativo</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">Celular</label>
+          <input id="phone" name="phone" type="tel" placeholder="+57 ___ ___ ____">
+        </div>
+      </div>
+      <div class="field">
+        <label for="markets">Municipios o zonas en las que opera</label>
+        <input id="markets" name="markets" type="text" placeholder="Ej: Mosquera centro, Funza zona industrial, Madrid Casablanca">
+      </div>
+      <div class="field">
+        <label for="model">Modelo de vinculación preferido</label>
+        <select id="model" name="model">
+          <option value="per-property">Por inmueble (pago al cierre)</option>
+          <option value="territory">Suscripción por zona</option>
+          <option value="white-label">Equipo de captación dedicado</option>
+          <option value="unsure">Aún no estoy seguro — quiero conversar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">¿Qué necesidad de inventario está buscando resolver?</label>
+        <textarea id="message" name="message" placeholder="Cuéntenos brevemente cuál es su capacidad de captación actual y el volumen mensual de listados que necesita."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block btn-lg">Enviar solicitud de alianza</button>
+    </form>
+  </div>
+</section>
+{{ end }}
